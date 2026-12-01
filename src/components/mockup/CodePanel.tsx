@@ -46,7 +46,7 @@ function highlight(line: string): ReactNode[] {
     if (i > last) out.push(line.slice(last, i));
     const [text, comment, string, tag, keyword, attr, prompt, done] = m;
     const className = comment
-      ? "text-muted/60 italic"
+      ? "text-muted italic"
       : string || done
         ? "text-lime"
         : tag || keyword || prompt

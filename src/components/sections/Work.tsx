@@ -15,20 +15,20 @@ export function Work() {
     <section
       id="trabajos"
       aria-labelledby="work-title"
-      className="mx-auto w-full max-w-360 px-6 pt-28 sm:px-10 lg:px-14 lg:pt-40"
+      className="editorial-wrap editorial-row work-section"
     >
-      <Reveal className="max-w-2xl">
-        <Eyebrow>{work.eyebrow}</Eyebrow>
-        <h2 id="work-title" className="mt-6 text-4xl font-semibold tracking-[-0.02em] sm:text-5xl">
+      <Reveal>
+        <Eyebrow>/ {work.eyebrow}</Eyebrow>
+        <h2 id="work-title" className="editorial-title section-title">
           {work.title}
         </h2>
-        <p className="mt-5 max-w-[30rem] text-lg leading-relaxed text-muted">{work.lead}</p>
+        <p className="editorial-description">{work.lead}</p>
       </Reveal>
 
-      <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="project-grid">
         {work.projects.map((project, i) => (
           <li key={project.id}>
-            <Reveal delay={i * 0.08}>
+            <Reveal delay={i * 0.08} className="h-full">
               <ProjectCard project={project} onOpen={() => setSelected(project)} />
             </Reveal>
           </li>

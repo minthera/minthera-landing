@@ -32,7 +32,7 @@ export function StorySection({ stage, index }: StorySectionProps) {
         id={stage.id}
         aria-labelledby={titleId}
         aria-current={isActive ? "step" : undefined}
-        className="flex min-h-[85svh] flex-col justify-center py-16 lg:min-h-[110svh] lg:py-24"
+        className="story-chapter flex min-h-[85svh] flex-col justify-center py-16 lg:min-h-[95svh] lg:py-24"
       >
         <motion.div
           initial="hidden"
@@ -54,9 +54,9 @@ export function StorySection({ stage, index }: StorySectionProps) {
                 isActive ? "border-primary/50" : "border-line",
               )}
             >
-              <Icon name={stage.icon} className="size-5 text-primary" />
+              <Icon name={stage.icon} className="size-5 text-lime" />
             </span>
-            <h2 id={titleId} className="text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
+            <h2 id={titleId} className="editorial-title story-title">
               {stage.title}
             </h2>
           </motion.div>

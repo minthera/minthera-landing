@@ -59,7 +59,7 @@ export default function OpengraphImage() {
               maxWidth: 900,
             }}
           >
-            <span>{hero.titleLead}&nbsp;</span>
+            <span>{hero.titleLead.join(" ")}&nbsp;</span>
             <span style={{ color: brand.primary }}>{hero.titleHighlight}</span>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 
 type PillButtonProps = {
@@ -31,10 +31,10 @@ export function PillButton({ href, onClick, children, size = "md", className }: 
           size === "md" ? "size-9" : "size-11",
         )}
       >
-        <ArrowRight
+        <ArrowUpRight
           aria-hidden="true"
           strokeWidth={2.25}
-          className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5"
+          className="size-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
         />
       </span>
     </Tag>
