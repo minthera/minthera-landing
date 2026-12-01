@@ -8,6 +8,7 @@ import { ReactLenis, type LenisRef } from "lenis/react";
  * Scroll suave con Lenis, manejado desde el loop de frames de motion para que
  * ambos compartan un único requestAnimationFrame. `useScroll` de motion lee el
  * scroll nativo, que Lenis mueve, así que quedan sincronizados.
+ * Los enlaces internos usan el salto nativo para conservar el foco y el hash.
  * Con prefers-reduced-motion no se monta Lenis y motion omite transformaciones.
  */
 export function Providers({ children }: { children: ReactNode }) {
@@ -29,7 +30,7 @@ export function Providers({ children }: { children: ReactNode }) {
         <ReactLenis
           root
           ref={lenisRef}
-          options={{ autoRaf: false, lerp: 0.1, anchors: true }}
+          options={{ autoRaf: false, lerp: 0.1 }}
         />
       )}
       {children}
