@@ -10,6 +10,9 @@ import { ProjectDialog } from "@/components/work/ProjectDialog";
 import { work, type Project } from "@/content/site";
 
 const initialSlides = "0,1,2";
+// Con cuatro proyectos y tres visibles, el redondeo de anchos puede
+// desactivar el loop de Embla. Una vuelta extra mantiene espacio para girar.
+const projectSlides = [...work.projects, ...work.projects];
 
 export function Work() {
   const [selected, setSelected] = useState<Project | null>(null);
@@ -75,8 +78,8 @@ export function Work() {
           aria-label="Carrusel de proyectos"
         >
           <ul id="project-slides" className="project-slides">
-            {work.projects.map((project, index) => (
-              <li key={project.id} inert={!visible.includes(index)}>
+            {projectSlides.map((project, index) => (
+              <li key={`${project.id}-${index}`} inert={!visible.includes(index)}>
                 <ProjectCard project={project} onOpen={() => setSelected(project)} />
               </li>
             ))}
