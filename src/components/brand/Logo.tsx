@@ -1,19 +1,18 @@
+import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { Mark } from "./Mark";
 
 type LogoProps = {
   className?: string;
-  /** Muestra "DESARROLLO WEB" debajo del nombre */
   withDescriptor?: boolean;
 };
 
-/** Logo de MINTHERA: símbolo + logotipo espaciado. */
 export function Logo({ className, withDescriptor = true }: LogoProps) {
   return (
     <span className={cn("inline-flex items-center gap-3.5", className)}>
-      <Mark className="h-8 w-auto shrink-0 text-fg" />
+      <Mark className="h-7 w-auto shrink-0 text-fg sm:h-8" />
       <span className="flex flex-col leading-none">
-        <span className="text-lg font-medium tracking-[0.34em] text-fg">MINTHERA</span>
+        <Image src="/brand/logotipo.webp" alt="Minthera" width={650} height={52} className="h-auto w-27 sm:w-36" unoptimized />
         {withDescriptor && (
           <span className="mt-1.5 text-[0.58rem] font-medium tracking-wordmark text-muted">
             DESARROLLO WEB

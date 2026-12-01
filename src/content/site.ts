@@ -40,17 +40,22 @@ export const meta = {
 
 export const brandLine = "DISEÑO / TECNOLOGÍA / TU MARCA";
 
-export const header = {
-  tagline: "IDEAS QUE SE CONVIERTEN EN EXPERIENCIAS DIGITALES",
+export const hero = {
+  titleLead: ["Tu idea también", "puede estar"],
+  titleHighlight: "Online",
+  lead: "Diseñamos y desarrollamos experiencias digitales que hacen crecer tu negocio.",
+  cta: { label: "Hablemos de tu proyecto", href: "#contacto" },
+  scrollHint: "Mirá cómo lo construimos",
 };
 
-export const hero = {
-  eyebrow: brandLine,
-  titleLead: "Tu proyecto en la web,",
-  titleHighlight: "como lo imaginás.",
-  lead: "Desarrollamos sitios web a medida, modernos, funcionales y fáciles de gestionar. Desde una landing hasta plataformas completas, pensados para que tu marca crezca.",
-  cta: { label: "HABLEMOS", href: "#contacto" },
-  scrollHint: "Scrolleá y mirá cómo se construye",
+export const services = {
+  lead: "Soluciones a medida para que tu negocio se vea, funcione y crezca.",
+  items: [
+    { title: "Sitios web", description: "Presencia profesional y escalable.", href: "#a-medida" },
+    { title: "Tiendas online", description: "Catálogo, pagos e integraciones.", href: "#integraciones" },
+    { title: "Plataformas a medida", description: "Sistemas pensados para tus procesos.", href: "#contenidos" },
+    { title: "Diseño UX/UI", description: "Interfaces claras, con identidad propia.", href: "#diseno" },
+  ],
 };
 
 export const stages: Stage[] = [
@@ -145,25 +150,25 @@ export const contact = {
 
 export const closing = {
   eyebrow: "¿ARRANCAMOS?",
-  script: "Hagamos tu idea realidad",
+  title: ["Tu próxima", "web empieza"],
+  highlight: "acá",
   text: "Contanos qué tenés en mente y te respondemos con una propuesta a medida.",
-  cta: { label: "ESCRIBINOS" },
   contacts: [
     { label: "@mintheragroup", href: contact.instagram, kind: "instagram" },
     { label: contact.email, href: `mailto:${contact.email}`, kind: "email" },
   ],
 } as const;
 
-/** Popup de contacto que abre el botón "ESCRIBINOS". */
+/** Textos del formulario de contacto. */
 export const contactForm = {
   title: "Contanos tu idea",
-  lead: "Completá esto y elegí por dónde mandarlo: se abre con el mensaje ya escrito.",
+  lead: "Completá el formulario para abrir tu app de correo con el mensaje listo para enviar.",
   topics: ["Landing page", "Sitio institucional", "Tienda online", "Rediseño", "Otro"],
   messagePlaceholder: "Ej.: tengo una pastelería y quiero una web con el menú y pedidos por WhatsApp.",
   subject: "Consulta desde la web",
   sent: {
     whatsapp: "Se abrió WhatsApp con tu mensaje. Solo falta tocar enviar.",
-    email: "Se abrió tu correo con el mensaje listo para enviar.",
+    email: "Tu mensaje está listo para enviar desde tu app de correo.",
     fallback: "¿No se abrió nada? Copiá el mensaje y mandalo a",
   },
 };
@@ -202,16 +207,16 @@ export type Project = {
   summary: string;
   /** Color de fondo de la previsualización */
   accent: string;
-  /** Ruta dentro de /public. Si falta, se muestra el nombre. */
-  logo?: string;
+  /** Captura real usada en la tarjeta del proyecto. */
+  cover: string;
   /** Vistas del popup, en orden. */
   views: ProjectView[];
 };
 
 export const work = {
   eyebrow: "TRABAJOS",
-  title: "Webs que ya están online",
-  lead: "Abrí cualquiera: en los rediseños deslizás para comparar el antes y el después, y las webs nuevas las recorrés como si estuvieras ahí.",
+  title: "Proyectos reales",
+  lead: "Explorá los sitios, sus recorridos y el antes y después de los rediseños.",
   projects: [
     {
       id: "ms-group",
@@ -221,7 +226,7 @@ export const work = {
       url: "https://ms-group-theta.vercel.app/",
       summary: "Rediseño completo de un sitio de los 2000 hecho en Flash: bilingüe, responsive y con una página por división.",
       accent: "#eef1f5",
-      logo: "/trabajos/ms-group/logo.png",
+      cover: "/trabajos/ms-group/inicio-despues.jpg",
       views: [
         {
           kind: "compare",
@@ -271,7 +276,7 @@ export const work = {
       url: "https://coralreefyoga.vercel.app/",
       summary: "Landing bilingüe para clases de yoga en Malta, con reserva de clases privadas y grupales.",
       accent: "#e9dfd6",
-      logo: "/trabajos/coral-reef/logo.png",
+      cover: "/trabajos/coral-reef/inicio.jpg",
       views: [
         {
           kind: "video",
@@ -298,12 +303,31 @@ export const work = {
       domain: "pdf-chatbot-front-five.vercel.app",
       summary: "Asistente virtual para una cátedra de la Facultad de Agronomía (UBA): responde consultas usando solo el material que suben los docentes.",
       accent: "#eef3ea",
-      logo: "/trabajos/asistente-fauba/logo.png",
+      cover: "/trabajos/asistente-fauba/chat.jpg",
       views: [
         { kind: "single", label: "Chat", image: "/trabajos/asistente-fauba/chat.jpg" },
         { kind: "single", label: "Panel docente", image: "/trabajos/asistente-fauba/material.jpg" },
         { kind: "single", label: "Ingreso", image: "/trabajos/asistente-fauba/ingreso.jpg" },
         { kind: "single", label: "Celular", image: "/trabajos/asistente-fauba/celular.jpg", device: "phone" },
+      ],
+    },
+    {
+      id: "hotel-espana",
+      name: "Hotel España",
+      category: "Hotelería",
+      domain: "hotel-españa.com.ar",
+      url: "https://xn--hotel-espaa-beb.com.ar/",
+      summary: "Sitio del Hotel España en Mina Clavero, Córdoba, con habitaciones, servicios, galería e información para reservar.",
+      accent: "#eee3d6",
+      cover: "/trabajos/hotel-espana/inicio.jpg",
+      views: [
+        { kind: "single", label: "Inicio", image: "/trabajos/hotel-espana/inicio.jpg" },
+        { kind: "single", label: "Habitaciones", image: "/trabajos/hotel-espana/habitaciones.jpg" },
+        { kind: "single", label: "Servicios", image: "/trabajos/hotel-espana/servicios.jpg" },
+        { kind: "single", label: "Galería", image: "/trabajos/hotel-espana/galeria.jpg" },
+        { kind: "single", label: "Ubicación", image: "/trabajos/hotel-espana/ubicacion.jpg" },
+        { kind: "single", label: "Reservas", image: "/trabajos/hotel-espana/reservas.jpg" },
+        { kind: "single", label: "Celular", image: "/trabajos/hotel-espana/celular.jpg", device: "phone" },
       ],
     },
   ] satisfies Project[] as Project[],

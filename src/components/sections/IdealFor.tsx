@@ -8,14 +8,14 @@ export function IdealFor() {
   return (
     <section
       aria-labelledby="ideal-title"
-      className="mx-auto w-full max-w-360 px-6 pt-28 pb-12 sm:px-10 lg:px-14 lg:pt-40 lg:pb-16"
+      className="editorial-wrap ideal-section"
     >
       <div className="grid items-center gap-12 lg:grid-cols-[45fr_55fr] lg:gap-16">
         <Reveal>
           <Eyebrow>{idealFor.eyebrow}</Eyebrow>
           <h2
             id="ideal-title"
-            className="mt-6 text-4xl font-semibold tracking-[-0.02em] sm:text-5xl"
+            className="editorial-title section-title"
           >
             {idealFor.title}
           </h2>

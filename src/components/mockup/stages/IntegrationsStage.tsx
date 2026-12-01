@@ -125,7 +125,7 @@ export function ContactSection({ p4 }: { p4: MotionValue<number> }) {
       className="absolute inset-x-0 top-full px-[6.25cqw] pt-[3cqw] text-fg"
       style={{ height: `${CONTACT_SCROLL}%` }}
     >
-      <motion.p className="text-[3cqw] font-semibold tracking-[-0.02em]" style={heading}>
+      <motion.p className="editorial-title text-[3.5cqw]" style={heading}>
         Hablemos de tu proyecto
       </motion.p>
       <motion.div className="mt-[2cqw] grid grid-cols-[1.15fr_1fr] gap-[2.4cqw]" style={body}>
@@ -134,7 +134,7 @@ export function ContactSection({ p4 }: { p4: MotionValue<number> }) {
             <Field key={f.label} p={p4} {...f} />
           ))}
           <motion.span
-            className="mt-[0.4cqw] self-start rounded-full bg-primary px-[2.4cqw] py-[0.8cqw] text-[1.35cqw] font-bold tracking-widest text-bg"
+            className="mt-[0.4cqw] self-start rounded-full bg-acid-lime px-[2.4cqw] py-[0.8cqw] text-[1.35cqw] font-bold tracking-widest text-bg"
             style={{ scale: press }}
           >
             ENVIAR

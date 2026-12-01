@@ -46,7 +46,7 @@ function highlight(line: string): ReactNode[] {
     if (i > last) out.push(line.slice(last, i));
     const [text, comment, string, tag, keyword, attr, prompt, done] = m;
     const className = comment
-      ? "text-muted/60 italic"
+      ? "text-muted italic"
       : string || done
         ? "text-lime"
         : tag || keyword || prompt
@@ -76,7 +76,7 @@ export function CodePanel() {
   const toggle = () => writeOpen(!open);
 
   return (
-    <div className="absolute top-[calc(100%-2.5rem)] -left-6 z-10 w-[min(50%,18rem)]">
+    <div className="absolute top-[calc(100%-2.5rem)] -left-6 z-10 w-[min(63%,24rem)]">
       <AnimatePresence initial={false} mode="popLayout">
         {open ? (
           <motion.div
@@ -85,11 +85,13 @@ export function CodePanel() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="origin-bottom-left overflow-hidden rounded-xl border border-line bg-bg/75 shadow-2xl shadow-black/40 backdrop-blur-md"
+            className="origin-bottom-left overflow-hidden rounded-xl border border-primary/35 bg-bg/95 shadow-[0_18px_50px_-20px_var(--color-violet-deep)]"
           >
-            <div className="flex items-center gap-2 border-b border-line px-3 py-2">
-              <Code2 aria-hidden="true" className="size-3.5 text-primary" strokeWidth={1.75} />
-              <span aria-hidden="true" className="font-mono text-[0.7rem] text-muted">
+            <div className="flex items-center gap-2 border-b border-primary/20 bg-surface px-3 py-1.5">
+              <span className="grid size-6 shrink-0 place-items-center rounded-md bg-acid-lime text-bg">
+                <Code2 aria-hidden="true" className="size-3.5" strokeWidth={1.75} />
+              </span>
+              <span aria-hidden="true" className="truncate font-mono text-xs text-fg">
                 {snippet.file}
               </span>
               <button
@@ -97,7 +99,7 @@ export function CodePanel() {
                 onClick={toggle}
                 aria-expanded="true"
                 aria-label="Ocultar panel de código"
-                className="ml-auto grid size-6 place-items-center rounded-md text-muted transition-colors hover:bg-surface hover:text-fg"
+                className="ml-auto grid size-8 shrink-0 place-items-center rounded-md text-muted transition-colors hover:bg-primary/15 hover:text-fg"
               >
                 <X aria-hidden="true" className="size-3.5" />
               </button>
@@ -115,13 +117,14 @@ export function CodePanel() {
                   {snippet.code.split("\n").map((line, i) => (
                     <motion.span
                       key={i}
-                      className="block whitespace-pre"
+                      className="grid grid-cols-[2ch_minmax(0,1fr)] gap-3 whitespace-pre"
                       variants={{
                         hidden: { opacity: 0, x: -6 },
                         shown: { opacity: 1, x: 0 },
                       }}
                     >
-                      {highlight(line)}
+                      <span className="select-none text-right text-muted">{i + 1}</span>
+                      <span>{highlight(line)}</span>
                     </motion.span>
                   ))}
                 </motion.code>
@@ -138,7 +141,7 @@ export function CodePanel() {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="grid size-10 place-items-center rounded-full border border-line bg-bg/75 text-primary backdrop-blur-md transition-colors hover:border-primary/50"
+            className="grid size-10 place-items-center rounded-full bg-acid-lime text-bg transition-colors hover:bg-fg"
           >
             <Code2 aria-hidden="true" className="size-4" strokeWidth={1.75} />
           </motion.button>

@@ -11,6 +11,9 @@ export const brand = {
   violet: "#6D4AE0",
   violetDeep: "#3B2A8C",
   lime: "#D9F45B",
+  electricPurple: "#8A0CFF",
+  acidLime: "#CCFF00",
+  chrome: "#C0C0C0",
   fg: "#F5F3FA",
   muted: "#A39FB0",
 } as const;

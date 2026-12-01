@@ -48,26 +48,26 @@ export function BrowserMockup({ compact = false }: { compact?: boolean }) {
   });
 
   return (
-    <div aria-hidden="true" className="relative w-full select-none">
+    <div aria-hidden="true" className="relative isolate w-full select-none">
       {/* Resplandor detrás de la ventana */}
       <motion.div
-        className="absolute -inset-10 -z-10 rounded-[3rem] bg-violet/25 blur-3xl"
+        className="absolute -inset-14 -z-10 rounded-[4rem] bg-electric-purple/17 blur-3xl"
         style={{ scaleX: glowScale }}
       />
 
       <motion.div
-        className="relative overflow-hidden rounded-2xl border border-line bg-surface shadow-[0_40px_120px_-40px_var(--color-violet-deep)]"
+        className="relative overflow-hidden rounded-2xl border border-primary/35 bg-surface"
         style={{ clipPath }}
       >
         {/* Barra superior */}
-        <div className="relative border-b border-line bg-surface">
+        <div className="relative border-b border-primary/20 bg-linear-to-r from-surface via-violet-deep/28 to-surface">
           <motion.div
             className={cn("flex items-center", compact ? "gap-3 px-3 py-2" : "gap-4 px-4 py-3")}
             style={{ opacity: chromeOpacity }}
           >
             <div className="flex gap-1.5">
-              {[0, 1, 2].map((i) => (
-                <span key={i} className={cn("rounded-full bg-line", compact ? "size-2" : "size-2.5")} />
+              {["bg-acid-lime", "bg-primary/60", "bg-primary/25"].map((tone) => (
+                <span key={tone} className={cn("rounded-full", tone, compact ? "size-1.5" : "size-2")} />
               ))}
             </div>
             <UrlBar p1={p1} reduced={reduced} compact={compact} slot={<UrlSecurityIcon p6={p6} />} />

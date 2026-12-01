@@ -1,8 +1,9 @@
-import { PetalField } from "@/components/background/PetalField";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { Closing } from "@/components/sections/Closing";
 import { IdealFor } from "@/components/sections/IdealFor";
+import { Process } from "@/components/sections/Process";
+import { Services } from "@/components/sections/Services";
 import { Work } from "@/components/sections/Work";
 import { BrowserMockup } from "@/components/mockup/BrowserMockup";
 import { CodePanel } from "@/components/mockup/CodePanel";
@@ -21,12 +22,14 @@ export default function Home() {
       >
         Saltar al contenido
       </a>
-      <PetalField />
       <Header />
       <main id="contenido" tabIndex={-1} className="outline-none">
+        <Hero />
+        <Services />
+        <Work />
+        <Process />
         <StoryProvider>
           <StoryLayout
-            intro={<Hero />}
             aside={
               <div className="relative">
                 <BrowserMockup />
@@ -40,7 +43,6 @@ export default function Home() {
             ))}
           </StoryLayout>
         </StoryProvider>
-        <Work />
         <IdealFor />
         <Closing />
       </main>

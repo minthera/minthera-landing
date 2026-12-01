@@ -34,11 +34,11 @@ export function ScrollProgress({ className, orientation = "vertical" }: ScrollPr
         className,
       )}
     >
-      <div className={cn("relative", vertical ? "h-[56svh] w-px" : "h-px flex-1")}>
-        <div className="absolute inset-0 bg-line" />
+      <div className={cn("relative", vertical ? "h-[56svh] w-[2px]" : "h-[2px] flex-1")}>
+        <div className="absolute inset-0 rounded-full bg-line" />
         <motion.div
           className={cn(
-            "absolute inset-0 from-primary/30 to-primary",
+            "absolute inset-0 rounded-full from-electric-purple to-acid-lime",
             vertical ? "origin-top bg-linear-to-b" : "origin-left bg-linear-to-r",
           )}
           style={vertical ? { scaleY: value } : { scaleX: value }}
@@ -52,7 +52,7 @@ export function ScrollProgress({ className, orientation = "vertical" }: ScrollPr
               className={cn(
                 "absolute size-1.5 -translate-1/2 rounded-full transition-colors duration-500",
                 vertical ? "left-1/2" : "top-1/2",
-                i <= active ? "bg-primary" : "bg-line",
+                i <= active ? "bg-lime" : "bg-line",
               )}
               style={vertical ? { top: at } : { left: at }}
             />

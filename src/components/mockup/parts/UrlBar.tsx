@@ -46,7 +46,7 @@ export function UrlBar({
       )}
     >
       {slot}
-      <span className="truncate font-medium tracking-wide text-fg/90">
+      <span className="truncate font-mono text-fg">
         <motion.span>{text}</motion.span>
         <motion.span className="ml-px inline-block" style={{ opacity: caret }}>
           <span className="inline-block h-3.5 w-px translate-y-0.5 animate-blink bg-primary" />

@@ -3,7 +3,6 @@
 import { motion } from "motion/react";
 import { Icon } from "@/components/ui/Icon";
 import type { Stage } from "@/content/site";
-import { cn } from "@/lib/cn";
 import { StageTrigger } from "./StageTrigger";
 import { STAGE_COUNT, useStory } from "./StoryProvider";
 
@@ -32,54 +31,48 @@ export function StorySection({ stage, index }: StorySectionProps) {
         id={stage.id}
         aria-labelledby={titleId}
         aria-current={isActive ? "step" : undefined}
-        className="flex min-h-[85svh] flex-col justify-center py-16 lg:min-h-[110svh] lg:py-24"
+        className="story-chapter flex min-h-[85svh] flex-col justify-center py-16 lg:min-h-[95svh] lg:py-24"
       >
         <motion.div
+          className="story-step"
           initial="hidden"
           whileInView="shown"
           viewport={{ once: true, amount: 0.45 }}
           transition={{ staggerChildren: 0.08 }}
         >
-          <motion.p
-            variants={reveal}
-            className="font-semibold tracking-label text-[0.7rem] text-muted tabular-nums"
-          >
-            <span className="text-primary">{pad(index)}</span> / {pad(STAGE_COUNT - 1)}
-          </motion.p>
-
-          <motion.div variants={reveal} className="mt-8 flex items-center gap-4">
-            <span
-              className={cn(
-                "grid size-12 place-items-center rounded-2xl border bg-surface transition-colors duration-500",
-                isActive ? "border-primary/50" : "border-line",
-              )}
-            >
-              <Icon name={stage.icon} className="size-5 text-primary" />
+          <motion.div variants={reveal} className="story-step-header">
+            <p className="flex items-center gap-2 font-mono text-xs text-muted tabular-nums">
+              <span className="story-step-number">{pad(index)}</span>
+              / {pad(STAGE_COUNT - 1)}
+            </p>
+            <span className="story-step-icon">
+              <Icon name={stage.icon} className="size-5" />
             </span>
-            <h2 id={titleId} className="text-3xl font-semibold tracking-[-0.02em] sm:text-4xl">
-              {stage.title}
-            </h2>
           </motion.div>
 
+          <motion.h2 variants={reveal} id={titleId} className="editorial-title story-title">
+            {stage.title}
+          </motion.h2>
+
           <motion.p
             variants={reveal}
-            className="mt-6 max-w-[30rem] text-xl leading-snug text-fg text-balance"
+            className="mt-4 max-w-[30rem] text-lg leading-snug font-semibold text-fg text-balance sm:text-xl"
           >
             {stage.line}
           </motion.p>
 
           <motion.p
             variants={reveal}
-            className="mt-4 max-w-[32rem] leading-relaxed text-muted"
+            className="mt-3 max-w-[32rem] text-sm leading-relaxed text-muted sm:text-base"
           >
             {stage.detail}
           </motion.p>
 
-          <motion.ul variants={reveal} className="mt-8 flex flex-wrap gap-2">
+          <motion.ul variants={reveal} className="mt-6 flex flex-wrap gap-2">
             {stage.points.map((point) => (
               <li
                 key={point}
-                className="rounded-full border border-line bg-surface/60 px-3.5 py-1.5 text-sm text-muted"
+                className="rounded-full border border-primary/30 bg-bg/45 px-3 py-1 font-mono text-xs text-fg"
               >
                 {point}
               </li>

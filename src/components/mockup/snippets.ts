@@ -22,12 +22,12 @@ export default function Home() {
   },
   {
     file: "Hero.tsx",
-    code: `<section className="bg-violet">
+    code: `<section className="hero">
   <h1 className="display">
     Tu idea, <em>hecha web.</em>
   </h1>
-  <Button variant="lavanda" />
-  <Petal blur={24} />
+  <Button variant="lime" />
+  <ShowcaseArt />
 </section>`,
   },
   {

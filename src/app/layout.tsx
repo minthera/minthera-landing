@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/lib/providers";
 import { brand, site } from "@/lib/brand";
 import { meta } from "@/content/site";
@@ -11,13 +11,11 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const caveat = Caveat({
-  variable: "--font-caveat",
+const anton = Anton({
+  variable: "--font-anton",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: "400",
   display: "swap",
-  // Solo se usa en el cierre: sin preload para no competir con la fuente principal.
-  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -51,7 +49,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-AR" className={`${jakarta.variable} ${caveat.variable}`}>
+    <html lang="es-AR" className={`${jakarta.variable} ${anton.variable}`}>
       <body className="min-h-svh font-sans text-fg antialiased">
         <Providers>{children}</Providers>
       </body>

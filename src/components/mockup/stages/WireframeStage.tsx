@@ -20,8 +20,8 @@ function DrawBox({ b, p, range, rx = 4 }: DrawProps & { b: Box; rx?: number }) {
       width={b.w}
       height={b.h}
       rx={rx}
-      fill="var(--color-muted)"
-      stroke="var(--color-muted)"
+      fill="var(--color-primary)"
+      stroke="var(--color-primary)"
       strokeWidth={1}
       style={{ pathLength, opacity, fillOpacity }}
     />
@@ -71,7 +71,7 @@ export function WireframeStage({
       style={{ opacity }}
     >
       {/* Líneas guía */}
-      <g stroke="var(--color-line)" strokeWidth={1}>
+      <g stroke="var(--color-violet-deep)" strokeOpacity={0.55} strokeWidth={1}>
         {guideXs.map((x, i) => (
           <DrawLine
             key={`x${x}`}
@@ -107,7 +107,7 @@ export function WireframeStage({
       ))}
       <DrawBox b={G.heroBtn} p={p1} range={[0.55, 0.66]} rx={14} />
       <DrawBox b={art} p={p1} range={[0.4, 0.65]} rx={10} />
-      <g stroke="var(--color-muted)" strokeOpacity={0.5} strokeWidth={1}>
+      <g stroke="var(--color-primary)" strokeOpacity={0.55} strokeWidth={1}>
         <DrawLine
           p={p1}
           range={[0.58, 0.72]}

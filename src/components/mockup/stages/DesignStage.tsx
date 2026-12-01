@@ -1,17 +1,17 @@
 "use client";
 
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight, Code2, LifeBuoy, PenTool } from "lucide-react";
+import { ArrowUpRight, Code2, LifeBuoy, PenTool } from "lucide-react";
 import { Mark } from "@/components/brand/Mark";
 import { cn } from "@/lib/cn";
 import { G, boxStyle, stagger } from "../geometry";
-import { PetalArt } from "../parts/PetalArt";
+import { ShowcaseArt } from "../parts/ShowcaseArt";
 import { CMS_EDIT, useHeadline } from "../parts/typing";
 
 export const cards = [
-  { icon: PenTool, title: "Diseño", text: "Interfaces con identidad" },
-  { icon: Code2, title: "Desarrollo", text: "Rápido y a medida" },
-  { icon: LifeBuoy, title: "Soporte", text: "Siempre cerca" },
+  { icon: PenTool, title: "Diseño", text: "Interfaces con identidad", tone: "bg-electric-purple text-fg" },
+  { icon: Code2, title: "Desarrollo", text: "Rápido y a medida", tone: "bg-fg text-bg" },
+  { icon: LifeBuoy, title: "Soporte", text: "Siempre cerca", tone: "bg-acid-lime text-bg" },
 ];
 
 /** Aparición genérica atada a un tramo del progreso. */
@@ -31,22 +31,24 @@ function Card({
   alive: boolean;
 }) {
   const style = useAppear(p, stagger([0.62, 0.95], index, 3), 12);
-  const { icon: Icon, title, text } = cards[index];
+  const { icon: Icon, title, text, tone } = cards[index];
   return (
     <motion.div className="absolute" style={{ ...boxStyle(G.cards[index]), ...style }}>
       <div
         className={cn(
-          "flex h-full flex-col justify-between rounded-[1.6cqw] border border-line bg-surface/85 p-[2.4cqw]",
-          "transition-[transform,border-color] duration-500 ease-out-expo",
-          alive && "hover:translate-y-[-0.8cqw] hover:border-primary/50",
+          "flex h-full flex-col justify-between rounded-[1.6cqw] p-[2.4cqw]",
+          "transition-transform duration-500 ease-out-expo",
+          tone,
+          alive && "hover:translate-y-[-0.8cqw]",
         )}
       >
-        <span className="grid size-[5.6cqw] place-items-center rounded-[1.2cqw] bg-primary/12">
-          <Icon className="size-[2.8cqw] text-primary" strokeWidth={1.5} />
+        <span className="flex items-center justify-between">
+          <Icon className="size-[3.5cqw]" strokeWidth={1.6} />
+          <ArrowUpRight className="size-[2.4cqw]" strokeWidth={1.7} />
         </span>
         <span>
-          <span className="block text-[2.2cqw] font-semibold text-fg">{title}</span>
-          <span className="mt-[0.6cqw] block text-[1.6cqw] text-muted">{text}</span>
+          <span className="block text-[2.45cqw] leading-none font-extrabold">{title}</span>
+          <span className="mt-[0.7cqw] block font-mono text-[1.45cqw]">{text}</span>
         </span>
       </div>
     </motion.div>
@@ -55,8 +57,8 @@ function Card({
 
 /**
  * Etapa 2 · "Diseño": el wireframe se reemplaza por contenido real.
- * El fondo se tiñe de violeta, el titular se escribe letra a letra y entran
- * el botón lavanda, el pétalo y las cards. En la etapa 5 el CMS reescribe el
+ * El titular se escribe letra a letra y entran el botón, el arte y las cards.
+ * En la etapa 5 el CMS reescribe el
  * titular en vivo y en la 7 la página queda "viva".
  */
 export function DesignStage({
@@ -96,7 +98,7 @@ export function DesignStage({
     <div className="absolute inset-0 text-fg">
       {/* Tinte violeta del fondo */}
       <motion.div
-        className="absolute inset-0 bg-[radial-gradient(120%_90%_at_85%_10%,var(--color-violet-deep)_0%,transparent_60%),linear-gradient(180deg,color-mix(in_oklab,var(--color-violet-deep)_35%,var(--color-bg))_0%,var(--color-bg)_100%)]"
+        className="absolute inset-0 bg-[radial-gradient(75%_90%_at_95%_15%,color-mix(in_oklab,var(--color-electric-purple)_24%,transparent),transparent_72%)]"
         style={{ opacity: tint }}
       />
 
@@ -113,7 +115,7 @@ export function DesignStage({
           <span>Servicios</span>
           <span>Proyectos</span>
           <span>Contacto</span>
-          <span className="rounded-full bg-primary px-[1.6cqw] py-[0.6cqw] font-semibold text-bg">
+          <span className="rounded-full bg-acid-lime px-[1.6cqw] py-[0.6cqw] font-semibold text-bg">
             Hablemos
           </span>
         </span>
@@ -121,7 +123,7 @@ export function DesignStage({
 
       {/* Titular tipeado (y editable por el CMS) */}
       <div
-        className="absolute text-[4.6cqw] leading-[1.08] font-semibold tracking-[-0.03em]"
+        className="editorial-title absolute text-[5.1cqw] tracking-[-0.025em]"
         style={{ left: boxStyle(title).left, top: boxStyle(title).top }}
       >
         <motion.span
@@ -129,7 +131,7 @@ export function DesignStage({
           style={{ opacity: editing }}
         />
         <motion.span className="relative block whitespace-pre">{line1}</motion.span>
-        <span className="relative block whitespace-pre text-primary">
+        <span className="relative block whitespace-pre text-acid-lime">
           <motion.span>{line2}</motion.span>
           <motion.span className="ml-[0.3cqw] inline-block" style={{ opacity: caret }}>
             <span className="inline-block h-[0.9em] w-[0.35cqw] translate-y-[0.12em] animate-blink bg-primary" />
@@ -139,25 +141,25 @@ export function DesignStage({
 
       {/* Bajada */}
       <motion.p
-        className="absolute text-[1.75cqw] leading-[1.45] text-muted"
+        className="absolute font-mono text-[1.6cqw] leading-[1.45] text-muted"
         style={{ ...boxStyle({ ...G.heroText[0], h: 30 }), ...text }}
       >
         Sitios a medida, rápidos y fáciles de gestionar.
       </motion.p>
 
-      {/* Botón lavanda */}
+      {/* Botón principal */}
       <motion.span
-        className="absolute flex origin-left items-center justify-center gap-[0.8cqw] overflow-hidden rounded-full bg-primary text-[1.7cqw] font-bold tracking-widest text-bg"
+        className="absolute flex origin-left items-center justify-center gap-[0.8cqw] overflow-hidden rounded-full bg-acid-lime text-[1.7cqw] font-bold tracking-widest text-bg"
         style={{ ...boxStyle(G.heroBtn), opacity: buttonOpacity, scale: buttonScale }}
       >
         EMPEZAR
-        <ArrowRight className="size-[1.8cqw]" strokeWidth={2.5} />
+        <ArrowUpRight className="size-[1.8cqw]" strokeWidth={2.5} />
         {alive && (
           <span className="absolute inset-y-0 -left-1/2 w-1/3 animate-shine bg-linear-to-r from-transparent via-fg/45 to-transparent" />
         )}
       </motion.span>
 
-      {/* Pétalo */}
+      {/* Arte del hero */}
       <motion.div
         className="absolute"
         style={{
@@ -167,7 +169,7 @@ export function DesignStage({
           rotate: artRotate,
         }}
       >
-        <PetalArt className={cn("h-full w-full", alive && "animate-float")} />
+        <ShowcaseArt alive={alive} />
       </motion.div>
 
       {cards.map((card, i) => (

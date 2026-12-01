@@ -10,7 +10,7 @@ import {
 import { motionValue, useReducedMotion, useTransform, type MotionValue } from "motion/react";
 import { stages } from "@/content/site";
 
-/** Etapa 0 = hero; 1..7 = servicios. */
+/** Etapa 0 = mockup inicial; 1..7 = etapas del recorrido. */
 export const STAGE_COUNT = stages.length + 1;
 
 /**
