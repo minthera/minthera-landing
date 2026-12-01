@@ -39,7 +39,11 @@ export function ContactForm() {
       );
     } else {
       const subject = `${contactForm.subject} · ${topic}`;
-      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+      window.open(
+        `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
     }
     setSent({ channel, text });
   };

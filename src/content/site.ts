@@ -168,7 +168,7 @@ export const contactForm = {
   subject: "Consulta desde la web",
   sent: {
     whatsapp: "Se abrió WhatsApp con tu mensaje. Solo falta tocar enviar.",
-    email: "Se abrió tu correo con el mensaje listo para enviar.",
+    email: "Tu mensaje está listo para enviar desde tu app de correo.",
     fallback: "¿No se abrió nada? Copiá el mensaje y mandalo a",
   },
 };
