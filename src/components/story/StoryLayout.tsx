@@ -18,22 +18,24 @@ type StoryLayoutProps = {
  */
 export function StoryLayout({ children, aside, mobileAside }: StoryLayoutProps) {
   return (
-    <div className="editorial-wrap grid overflow-x-clip lg:grid-cols-[43fr_57fr] lg:gap-16">
-      <div className="min-w-0">
-        <div className="sticky top-0 z-20 bg-[linear-gradient(to_bottom,var(--color-bg)_calc(100%-2rem),transparent)] pt-3 pb-8 lg:hidden">
-          <div className="mx-auto w-full max-w-[min(100%,calc(34svh*1.5))]">
-            {mobileAside}
-            <ScrollProgress orientation="horizontal" className="mt-4" />
+    <div className="overflow-x-clip">
+      <div className="editorial-wrap grid lg:grid-cols-[43fr_57fr] lg:gap-16">
+        <div className="min-w-0">
+          <div className="sticky top-0 z-20 bg-[linear-gradient(to_bottom,var(--color-bg)_calc(100%-2rem),transparent)] pt-3 pb-8 lg:hidden">
+            <div className="mx-auto w-full max-w-[min(100%,calc(34svh*1.5))]">
+              {mobileAside}
+              <ScrollProgress orientation="horizontal" className="mt-4" />
+            </div>
           </div>
+
+          {children}
         </div>
 
-        {children}
-      </div>
-
-      <div className="hidden lg:block">
-        <div className="sticky top-0 flex h-svh items-center">
-          <ScrollProgress className="absolute top-1/2 -left-8 -translate-y-1/2" />
-          <div className="w-full max-w-[calc((100svh-15rem)*1.5)] pb-12 pl-4">{aside}</div>
+        <div className="hidden lg:block">
+          <div className="sticky top-0 flex h-svh items-center">
+            <ScrollProgress className="absolute top-1/2 -left-8 -translate-y-1/2" />
+            <div className="w-full max-w-[calc((100svh-15rem)*1.5)] pb-12 pl-4">{aside}</div>
+          </div>
         </div>
       </div>
     </div>
