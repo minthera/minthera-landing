@@ -16,7 +16,7 @@ export function ProjectCard({ project, onOpen }: { project: Project; onOpen: () 
               src={project.cover}
               alt=""
               fill
-              sizes="(min-width: 1360px) 200px, (min-width: 1180px) 16vw, (min-width: 900px) 32vw, (min-width: 461px) 43vw, 84vw"
+              sizes="(min-width: 1360px) 270px, (min-width: 900px) 21vw, (min-width: 761px) 26vw, (min-width: 461px) 40vw, 80vw"
             />
           </div>
         </div>

@@ -408,8 +408,7 @@
   }
 
   .service-grid,
-  .process-grid,
-  .project-grid {
+  .process-grid {
     display: grid;
     align-items: stretch;
     gap: 0.7rem;
@@ -474,8 +473,53 @@
     font: 0.75rem/1.5 var(--font-mono);
   }
 
-  .project-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .project-carousel {
+    --project-gap: 0.7rem;
+    --project-columns: 3;
+    overflow: hidden;
+    padding-block: 0.4rem 1rem;
+  }
+
+  .project-slides {
+    display: flex;
+    margin-inline-start: calc(-1 * var(--project-gap));
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .project-slides > li {
+    flex: 0 0 calc(100% / var(--project-columns));
+    min-width: 0;
+    padding-inline-start: var(--project-gap);
+  }
+
+  .project-controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .project-controls button {
+    display: grid;
+    width: 2.75rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+    color: var(--color-fg);
+    background: var(--color-surface);
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+  }
+
+  .project-controls button:hover,
+  .project-controls button:focus-visible {
+    border-color: var(--color-lime);
+    background: var(--color-lime);
+    color: var(--color-bg);
+  }
+
+  .project-slides .project-card:focus-visible {
+    outline-offset: -3px;
   }
 
   .project-card {
@@ -826,8 +870,8 @@
   .contact-section { grid-template-columns: 1fr; }
 }
 
-@media (min-width: 1180px) {
-  .project-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+  .project-carousel { --project-columns: 2; }
 }
 
 @media (max-width: 460px) {
@@ -838,7 +882,7 @@
   .hero-arrow { justify-self: end; margin-right: 1.5rem; }
   .hero-actions { gap: 0.15rem 0.7rem; }
   .hero-process { font-size: 0.7rem; }
-  .project-grid { grid-template-columns: 1fr; }
+  .project-carousel { --project-columns: 1; }
   .contact-art { min-height: 19rem; }
   .closing-chrome { width: 41%; right: -10%; top: 6%; }
 }
