@@ -1,10 +1,10 @@
 "use client";
 
 import { motion, useTransform, type MotionValue } from "motion/react";
-import { ArrowRight, Menu } from "lucide-react";
+import { ArrowUpRight, Menu } from "lucide-react";
 import { Mark } from "@/components/brand/Mark";
 import { stagger } from "../geometry";
-import { PetalArt } from "../parts/PetalArt";
+import { ShowcaseArt } from "../parts/ShowcaseArt";
 import { HEADLINE } from "../parts/typing";
 import { cards, useAppear } from "./DesignStage";
 
@@ -55,38 +55,38 @@ export function ResponsiveStage({ p3 }: { p3: MotionValue<number> }) {
           <Menu className="size-[2.6cqw] text-muted" strokeWidth={1.5} />
         </motion.div>
 
-        <motion.div className="mx-auto h-[13cqw] w-[17cqw] shrink-0" style={art}>
-          <PetalArt className="h-full w-full" />
+        <motion.div className="h-[14cqw] shrink-0" style={art}>
+          <ShowcaseArt />
         </motion.div>
 
         <motion.p
-          className="shrink-0 text-[3.6cqw] leading-[1.08] font-semibold tracking-[-0.03em]"
+          className="editorial-title shrink-0 text-[3.6cqw] tracking-[-0.025em]"
           style={title}
         >
           {HEADLINE.line1}
           <br />
-          <span className="text-primary">{HEADLINE.line2}</span>
+          <span className="text-acid-lime">{HEADLINE.line2}</span>
         </motion.p>
 
         <motion.span
-          className="flex h-[4.6cqw] shrink-0 items-center justify-center gap-[0.8cqw] rounded-full bg-primary text-[1.5cqw] font-bold tracking-widest text-bg"
+          className="flex h-[4.6cqw] shrink-0 items-center justify-center gap-[0.8cqw] rounded-full bg-acid-lime text-[1.5cqw] font-bold tracking-widest text-bg"
           style={cta}
         >
-          EMPEZAR <ArrowRight className="size-[1.6cqw]" strokeWidth={2.5} />
+          EMPEZAR <ArrowUpRight className="size-[1.6cqw]" strokeWidth={2.5} />
         </motion.span>
 
         <motion.div className="flex shrink-0 flex-col gap-[1.4cqw]" style={list}>
-          {cards.map(({ icon: Icon, title, text }) => (
+          {cards.map(({ icon: Icon, title, text, tone }) => (
             <span
               key={title}
-              className="flex items-center gap-[1.6cqw] rounded-[1.4cqw] border border-line bg-surface/85 p-[1.6cqw]"
+              className={`flex items-center gap-[1.6cqw] rounded-[1.4cqw] p-[1.6cqw] ${tone}`}
             >
-              <span className="grid size-[4.4cqw] shrink-0 place-items-center rounded-[1cqw] bg-primary/12">
-                <Icon className="size-[2.2cqw] text-primary" strokeWidth={1.5} />
+              <span className="grid size-[4.4cqw] shrink-0 place-items-center">
+                <Icon className="size-[2.7cqw]" strokeWidth={1.5} />
               </span>
               <span>
                 <span className="block text-[1.8cqw] font-semibold">{title}</span>
-                <span className="block text-[1.4cqw] text-muted">{text}</span>
+                <span className="block font-mono text-[1.35cqw]">{text}</span>
               </span>
             </span>
           ))}

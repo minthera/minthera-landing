@@ -28,7 +28,7 @@ export function PublishButton({ p7, compact }: { p7: MotionValue<number>; compac
   return (
     <motion.span
       className={cn(
-        "relative grid shrink-0 place-items-center rounded-full bg-primary font-bold tracking-wider text-bg",
+        "relative grid shrink-0 place-items-center rounded-full bg-acid-lime font-bold tracking-wider text-bg",
         compact ? "h-6 px-2.5 text-[0.6rem]" : "h-7 px-3 text-[0.7rem]",
       )}
       style={{ opacity, x, scale }}
@@ -41,7 +41,7 @@ export function PublishButton({ p7, compact }: { p7: MotionValue<number>; compac
         className="col-start-1 row-start-1 flex items-center gap-1.5"
         style={{ opacity: after }}
       >
-        <span className="size-1.5 rounded-full bg-lime shadow-[0_0_6px_var(--color-lime)]" />
+        <span className="size-1.5 rounded-full bg-bg" />
         EN LÍNEA
       </motion.span>
     </motion.span>

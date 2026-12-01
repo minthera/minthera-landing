@@ -38,7 +38,7 @@ export function CmsStage({ p5 }: { p5: MotionValue<number> }) {
 
   return (
     <motion.aside
-      className="absolute inset-y-0 right-0 flex w-[38%] flex-col border-l border-line bg-surface text-fg shadow-[-24px_0_48px_-24px_rgb(0_0_0/0.6)]"
+      className="absolute inset-y-0 right-0 flex w-[38%] flex-col border-l border-primary/40 bg-surface text-fg shadow-[-24px_0_48px_-24px_rgb(0_0_0/0.6)]"
       style={{ x }}
     >
       <div className="flex items-center gap-[1cqw] border-b border-line px-[2cqw] py-[1.6cqw] text-[1.5cqw] font-semibold">
@@ -99,7 +99,7 @@ export function CmsStage({ p5 }: { p5: MotionValue<number> }) {
               <Check className="size-[1.5cqw] text-lime" strokeWidth={2.5} />
               Guardado
             </motion.span>
-            <span className="rounded-full bg-primary px-[1.6cqw] py-[0.6cqw] text-[1.2cqw] font-bold text-bg">
+            <span className="rounded-full bg-acid-lime px-[1.6cqw] py-[0.6cqw] text-[1.2cqw] font-bold text-bg">
               Guardar
             </span>
           </span>

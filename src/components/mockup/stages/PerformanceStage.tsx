@@ -50,7 +50,7 @@ export function PerformanceStage({
 
   return (
     <motion.div
-      className="absolute top-[16%] right-[5%] flex w-[36%] flex-col items-center rounded-[2cqw] border border-line bg-bg/95 px-[2.4cqw] pt-[2.6cqw] pb-[2cqw] text-fg shadow-2xl shadow-black/50"
+      className="absolute top-[16%] right-[5%] flex w-[36%] flex-col items-center rounded-[2cqw] border border-primary/40 bg-bg/95 px-[2.4cqw] pt-[2.6cqw] pb-[2cqw] text-fg shadow-2xl shadow-black/50"
       style={{ opacity, scale }}
     >
       <span className="relative grid size-[15cqw] place-items-center">
@@ -67,7 +67,7 @@ export function PerformanceStage({
             style={{ pathLength: ring }}
           />
         </svg>
-        <motion.span className="text-[4.6cqw] font-bold tracking-[-0.03em] text-lime tabular-nums">
+        <motion.span className="font-display text-[4.9cqw] text-acid-lime tabular-nums">
           {label}
         </motion.span>
       </span>
