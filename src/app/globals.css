@@ -6,6 +6,7 @@
    (bg-surface, text-primary, border-line…) y además expone cada token
    como variable CSS (var(--color-primary)) para usar en SVG/inline.
    Espejo en TS para contextos sin CSS (metadata, OG): src/lib/brand.ts */
+
 @theme {
   --color-bg: #0d0b12;
   --color-surface: #16131d;
